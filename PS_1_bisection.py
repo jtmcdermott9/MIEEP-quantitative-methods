@@ -15,9 +15,9 @@ sigma = 3
 # Create a 1D array of hours worked values from 0 to 1 with 100 increments
 hours = np.linspace(0, 1, 100)
 
-# Define function f(h) - NDArray -> NDArray
+# Define function f(h) - based on optimality condition
 
-def utility(hours):
+def optimiality(hours):
 
     return (1-hours) - gamma*(hours**sigma)
 
@@ -31,7 +31,7 @@ def bisection(a,b):
 
     while (b-a) > tolerance:
         midpoint = (a + b) / 2
-        if utility(midpoint) > 0:
+        if optimiality(midpoint) > 0:
             a = midpoint
         else:
             b = midpoint
@@ -46,7 +46,7 @@ print(f"Zero of f(h): {zero_bisection}")
 
 # Define f(h) 
 
-f_h = utility(hours)
+f_h = optimiality(hours)
 
 # Plots
 
@@ -55,7 +55,7 @@ fig, ax = plt.subplots()
 ax.plot(hours, f_h)
 ax.set_xlabel('Share of Hours Worked')
 ax.set_ylabel('f(h)')
-ax.set_title('Hours Worked vs. Utility')
+ax.set_title('Hours Worked vs. optimiality')
 ax.axhline(0, color='gray', linestyle='--')
 
 ax.plot(zero_bisection, 0, 'bo')
